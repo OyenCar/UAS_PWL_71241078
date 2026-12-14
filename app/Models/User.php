@@ -18,11 +18,17 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+    protected $fillable = ['name','email','password','peran'];
+
+    public function isAdmin(): bool
+    {
+        return $this->peran === 'admin';
+    }
+
+    public function transaksi()
+    {
+        return $this->hasMany(TransaksiPeminjaman::class);
+    }
 
     /**
      * The attributes that should be hidden for serialization.
